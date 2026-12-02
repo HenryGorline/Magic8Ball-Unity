@@ -29,7 +29,7 @@ public class Magic8Ball : MonoBehaviour
 
     public void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
             Application.Quit();
         }
