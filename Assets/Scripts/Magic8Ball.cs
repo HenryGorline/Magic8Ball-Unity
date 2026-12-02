@@ -26,11 +26,20 @@ public class Magic8Ball : MonoBehaviour
         var randomLine = Random.Range(0, lines.Length);
         return lines[randomLine];
     }
+
+    public void Update()
+    {
+        if (!Input.GetKeyDown(KeyCode.Escape))
+        {
+            Application.Quit();
+        }
+        Answer();
+    }
     /// <summary>
     /// The loop logic that allows the player to get a random answer from the Magic 8 Ball. I added a sound effect for memetic purposes that prevents
     /// the player from refreshing until it ends. The sound effect was shortened and digitally altered from its original source to make the wait less tedious.
     /// </summary>
-    public void Update()
+    private void Answer()
     {
         if (!Input.GetKeyDown(KeyCode.Space))
         {
